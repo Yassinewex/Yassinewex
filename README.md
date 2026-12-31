@@ -4,13 +4,13 @@
 
 ### Cybersecurity — Blue Team · Red Team · Cloud · DevSecOps
 
-I don't build tools in isolation. I build a **system**: eight projects that cover the whole
+I don't build tools in isolation. I build a **system**: nine projects that cover the whole
 defense lifecycle and link to each other — prevention closes the doors, detection catches
 what gets through, the SOC responds, and the red team proves it all holds.
 
 Everything is **public, tested, CI-green, and runnable in under a minute** — no account needed.
 
-<img src="assets/portfolio.svg" alt="A security portfolio of eight projects across the defense lifecycle: prevention (DevSecOps-Pipeline, Cloud-Guard), attack (Red-Team-Lab against the Active Directory lab), detection (Detection-Lab, Cloud-SOC, Phishing-Analyzer) and response (SOC)." width="960">
+<img src="assets/portfolio.svg" alt="A security portfolio of nine projects across the defense lifecycle: prevention (PreFlight, DevSecOps-Pipeline, Cloud-Guard), attack (Red-Team-Lab against the Active Directory lab), detection (Detection-Lab, Cloud-SOC, Phishing-Analyzer) and response (SOC)." width="960">
 
 </div>
 
@@ -21,6 +21,7 @@ Everything is **public, tested, CI-green, and runnable in under a minute** — n
 ### 🛡️ Prevent — stop it before it happens
 | Project | What it does | Why it matters |
 |---|---|---|
+| 🚀 [**PreFlight**](https://github.com/Yassinewex/PreFlight) | Attacks your **running app** like a hacker across **12 OWASP-mapped checks** (SQLi, XSS, IDOR, price tampering, prompt injection…) and returns a **SHIP / DON'T-SHIP** verdict | Finds the open doors *before* the app goes live — the dynamic (DAST) test that complements the static ones below |
 | 🔐 [**DevSecOps-Pipeline**](https://github.com/Yassinewex/DevSecOps-Pipeline) | Runs Gitleaks, Semgrep, Trivy & pip-audit on every push, merges the findings and **blocks a vulnerable build** | Catches secrets, injection, vulnerable deps and insecure containers before release — maps each to **NIS2 / ISO 27001 / OWASP** |
 | 🔒 [**Cloud-Guard**](https://github.com/Yassinewex/Cloud-Guard) | Scans an Azure config for misconfigurations (CSPM) and outputs the **Terraform fix** | Closes open storage, open RDP, MFA-off *before* an attacker finds them |
 
@@ -47,7 +48,8 @@ Everything is **public, tested, CI-green, and runnable in under a minute** — n
 ## 🔁 How they connect
 
 ```
-DevSecOps-Pipeline  ┐                       the code & cloud are hardened first
+PreFlight           ┐
+DevSecOps-Pipeline  ┤                       the app, code & cloud are hardened first
 Cloud-Guard         ┘──► if a door is left open ──►  Cloud-SOC / Detection-Lab  ──►  SOC
                                                      catch the attack in the logs    triage
         ▲                                                                              │
